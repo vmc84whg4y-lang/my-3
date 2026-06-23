@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>お詫び🥺</title>
+    <style>
+        html, body { 
+            margin: 0; 
+            padding: 0;
+            height: 100%; 
+            width: 100%;
+            overflow: hidden; 
+            touch-action: none; 
+            background-color: #eceff1; /* ちょっと反省気味の落ち着いたグレー */
+            font-family: 'Hiragino Kaku Gothic ProN', sans-serif; 
+        }
+        body { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+        }
+        .card { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1); 
+            text-align: center; 
+            width: 85%; 
+            max-width: 320px; 
+            z-index: 10; 
+            position: relative; 
+            box-sizing: border-box;
+        }
+        .profile-img { 
+            width: 120px; 
+            height: 120px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            margin-bottom: 15px; 
+            border: 3px solid #b0bec5; 
+        }
+        h2 { 
+            color: #37474f; 
+            font-size: 1.4rem; 
+            margin-bottom: 30px; 
+            line-height: 1.4; 
+        }
+        .btn-container { 
+            display: flex; 
+            justify-content: space-around; 
+            position: relative; 
+            height: 50px; 
+        }
+        button { 
+            padding: 12px 35px; 
+            font-size: 1.1rem; 
+            border: none; 
+            border-radius: 25px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            transition: background-color 0.2s; 
+            position: absolute; 
+            white-space: nowrap; 
+            -webkit-tap-highlight-color: transparent; 
+        }
+        
+        /* 「はい」ボタン：全力で逃げ回る（目立つブルー） */
+        #yesBtn { background-color: #29b6f6; color: white; left: 10%; z-index: 20; }
+
+        /* 「いいえ」ボタン：安心して押せるグレー */
+        #noBtn { background-color: #e0e0e0; color: #757575; right: 10%; z-index: 10; }
+        
+        /* 「いいえ」を押した時の殴られ画面（最初は隠す） */
+        #punchMsg { 
+            display: none; 
+            text-align: center; 
+            animation: punchAnim 0.15s ease-in-out infinite alternate; /* 殴られた衝撃で画面を揺らす演出 */
+        }
+        #punchMsg h1 { font-size: 6rem; margin: 0; }
+        #punchMsg p { font-size: 1.5rem; color: #d32f2f; font-weight: bold; margin-top: 15px; }
+
+        /* 殴られた時の画面の揺れアニメーション */
+        @keyframes punchAnim {
+            0% { transform: translate(2px, 1px) rotate(0deg); }
+            100% { transform: translate(-2px, -2px) rotate(-1deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="questionCard">
+        <img src="https://via.placeholder.com/150/b0bec5/ffffff?text=SORRY" alt="ごめんね" class="profile-img">
+        <h2>本当に<br>許してほしいですか？🥺</h2>
+        
+        <div class="btn-container">
+            <button id="yesBtn">はい</button>
+            <button id="noBtn" onclick="showPunch()">いいえ</button>
+        </div>
+    </div>
+
+    <div id="punchMsg">
+        <h1>👊💥💢</h1>
+        <p>痛いっ！！！😭</p>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const questionCard = document.getElementById('questionCard');
+        const punchMsg = document.getElementById('punchMsg');
+
+        // 「はい」ボタンが逃げる関数
+        function moveYesButton() {
+            const btnWidth = yesBtn.offsetWidth || 90;
+            const btnHeight = yesBtn.offsetHeight || 45;
+            const maxWidth = window.innerWidth - btnWidth - 20;
+            const maxHeight = window.innerHeight - btnHeight - 20;
+
+            const randomX = Math.max(10, Math.random() * maxWidth);
+            const randomY = Math.max(10, Math.random() * maxHeight);
+
+            yesBtn.style.position = 'fixed';
+            yesBtn.style.left = randomX + 'px';
+            yesBtn.style.top = randomY + 'px';
+        }
+
+        // パソコン用：マウスが乗ったら逃げる
+        yesBtn.addEventListener('mouseover', moveYesButton);
+
+        // スマホ用：指が触れた瞬間に逃げる（タップさせない）
+        yesBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); 
+            moveYesButton();
+        });
+
+        // 「いいえ」ボタンを押した時の処理
+        function showPunch() {
+            // 質問カードと逃げ回るボタンを消す
+            questionCard.style.display = 'none';
+            yesBtn.style.display = 'none';
+            
+            // 殴る絵文字画面を表示（CSSアニメーションでガタガタ揺れる）
+            punchMsg.style.display = 'block';
+            
+            // 殴られた感を出すために、スマホを一瞬だけ本当にブブッと震わせる機能（対応端末のみ）
+            if (navigator.vibrate) {
+                navigator.vibrate([100, 50, 100]);
+            }
+        }
+    </script>
+</body>
+</html>
